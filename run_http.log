@@ -1,0 +1,70 @@
+# HTTP API trace started 2026-04-12T15:44:39
+
+[OpenAI] REQUEST POST https://api.openai.com/v1/chat/completions
+headers: {
+  "Authorization": "<redacted>"
+}
+body: {
+  "messages": [
+    {
+      "content": "You write crisp, executive-ready operational updates for support leaders.",
+      "role": "system"
+    },
+    {
+      "content": "You are writing for a support leadership audience.\nWrite a concise executive-style explanation in plain text.\nUse this exact format:\nExecutive Summary:\n<2-4 sentences>\n\nActions:\n- <action 1>\n- <action 2>\n- <action 3 if needed>\n\nFocus on what changed, operational implications, and concrete next actions.\nDate range: 2026-03-23 to 2026-04-05\nRows analyzed: 14\nOverview metrics: opened=2670, closed=2551, net_flow=119, avg_first_response_mins=32.4, avg_resolution_hours=14.0, csat=4.04, escalations=186, total_errors=700\nLatest day: 2026-04-05 opened=199, closed=191, first_response_mins=41.0, resolution_hours=16.9, csat=3.80, escalations=17, api_errors=48, auth_errors=10, rate_limit_errors=9\nRecent period length: 7 days.\nRecent vs prior period deltas:\n- Tickets opened: up 168 (13.4%) [current 1419 vs previous 1251] (current=1419, previous=1251)\n- Tickets closed: up 123 (10.1%) [current 1337 vs previous 1214] (current=1337, previous=1214)\n- Net inflow: up 45 (121.6%) [current 82 vs previous 37] (current=82, previous=37)\n- First response time: up 16.4 (68.0%) [current 40.6 vs previous 24.1] (current=40.6, previous=24.1)\n- Resolution time: up 5.5 (49.0%) [current 16.8 vs previous 11.3] (current=16.8, previous=11.3)\n- CSAT: down 0.53 (12.3%) [current 3.77 vs previous 4.30] (current=3.77, previous=4.30)\n- Escalations: up 60 (95.2%) [current 123 vs previous 63] (current=123, previous=63)\n- Total platform errors: up 282 (134.9%) [current 491 vs previous 209] (current=491, previous=209)\n- API errors: up 192 (119.3%) [current 353 vs previous 161] (current=353, previous=161)\n- Auth errors: up 50 (217.4%) [current 73 vs previous 23] (current=73, previous=23)\n- Rate limit errors: up 40 (160.0%) [current 65 vs previous 25] (current=65, previous=25)\nStrengths: Tickets closed improved by 123\nWatchouts: Auth errors worsened by 50; Rate limit errors worsened by 40; Total platform errors worsened by 282",
+      "role": "user"
+    }
+  ],
+  "model": "gpt-4o-mini",
+  "temperature": 0.3
+}
+[OpenAI] RESPONSE non-stream-complete
+headers: {}
+body: Executive Summary:  
+During the period from March 23 to April 5, 2026, we experienced a significant increase in ticket volume, with opened tickets rising by 13.4% and closed tickets improving by 10.1%. However, this uptick has led to longer first response and resolution times, a decline in customer satisfaction (CSAT), and a notable increase in escalations and platform errors, particularly in API and authentication errors.
+
+Actions:  
+- Investigate the root causes of the increased platform errors and implement corrective measures.  
+- Enhance training and resources for support staff to improve first response and resolution times.  
+- Monitor escalations closely and allocate additional resources to high-impact areas to mitigate customer dissatisfaction.
+[Slack] REQUEST POST https://slack.com/api/chat.postMessage
+headers: {
+  "Authorization": "<redacted>",
+  "Content-Type": "application/json; charset=utf-8"
+}
+body: {"channel": "C0AS6CW01DG", "text": "Support Health Metrics Summary\n- Range: 2026-03-23 to 2026-04-05 (14 days)\n- Tickets opened vs closed: 2670 vs 2551 (net inflow 119)\n- Avg first response: 32.4 mins\n- Avg resolution: 14.0 hours\n- CSAT: 4.04\n- Escalations: 186\n- Total errors: 700"}
+[Slack] RESPONSE 200
+headers: {
+  "access-control-allow-headers": "slack-route, x-slack-version-ts, x-b3-traceid, x-b3-spanid, x-b3-parentspanid, x-b3-sampled, x-b3-flags",
+  "access-control-allow-origin": "*",
+  "access-control-expose-headers": "x-slack-req-id, retry-after",
+  "alt-svc": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000, quic=\":443\"; ma=2592000",
+  "cache-control": "private, no-cache, no-store, must-revalidate",
+  "connection": "close",
+  "content-length": "1326",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Sun, 12 Apr 2026 13:44:45 GMT",
+  "expires": "Sat, 26 Jul 1997 05:00:00 GMT",
+  "pragma": "no-cache",
+  "referrer-policy": "no-referrer",
+  "server": "Apache",
+  "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+  "timing-allow-origin": "*",
+  "vary": "Accept-Encoding",
+  "via": "1.1 slack-prod.tinyspeck.com, envoy-www-iad-xrljbjpn,envoy-edge-fra-ncxzihcp",
+  "x-accepted-oauth-scopes": "chat:write",
+  "x-backend": "api_normal",
+  "x-content-type-options": "nosniff",
+  "x-edge-backend": "envoy-www",
+  "x-envoy-attempt-count": "1",
+  "x-envoy-upstream-service-time": "179",
+  "x-oauth-scopes": "app_mentions:read,channels:history,channels:join,channels:write.topic,channels:manage,channels:read,conversations.connect:manage,users:write,users:read,team:read,im:read,im:write,metadata.message:read,workflows.templates:write,chat:write,chat:write.public,chat:write.customize,groups:read,mpim:read",
+  "x-server": "slack-www-hhvm-api-iad-wythborfbh67",
+  "x-slack-backend": "r",
+  "x-slack-edge-shared-secret-outcome": "no-match",
+  "x-slack-req-id": "873736da64ce8ce307021e9d13cc077f",
+  "x-slack-shared-secret-outcome": "no-match",
+  "x-slack-unique-id": "aduhzY1Xm1tjoTzISX4RxQAAEBk",
+  "x-xss-protection": "0"
+}
+body: {"ok":true,"channel":"C0AS6CW01DG","ts":"1776001485.261789","message":{"user":"U0936BJFE5Q","type":"message","ts":"1776001485.261789","bot_id":"B0936BJFAQJ","app_id":"A09302DNTQD","text":"Support Health Metrics Summary\n- Range: 2026-03-23 to 2026-04-05 (14 days)\n- Tickets opened vs closed: 2670 vs 2551 (net inflow 119)\n- Avg first response: 32.4 mins\n- Avg resolution: 14.0 hours\n- CSAT: 4.04\n- Escalations: 186\n- Total errors: 700","team":"T090B8T7UAV","bot_profile":{"id":"B0936BJFAQJ","app_id":"A09302DNTQD","user_id":"U0936BJFE5Q","name":"PromoView AI","icons":{"image_36":"https:\/\/avatars.slack-edge.com\/2025-06-26\/9103250777907_07c284479cdc6ef66479_36.png","image_48":"https:\/\/avatars.slack-edge.com\/2025-06-26\/9103250777907_07c284479cdc6ef66479_48.png","image_72":"https:\/\/avatars.slack-edge.com\/2025-06-26\/9103250777907_07c284479cdc6ef66479_72.png"},"deleted":false,"updated":1750953538,"team_id":"T090B8T7UAV"},"blocks":[{"type":"rich_text","block_id":"\/A3s","elements":[{"type":"rich_text_section","elements":[{"type":"text","text":"Support Health Metrics Summary\n- Range: 2026-03-23 to 2026-04-05 (14 days)\n- Tickets opened vs closed: 2670 vs 2551 (net inflow 119)\n- Avg first response: 32.4 mins\n- Avg resolution: 14.0 hours\n- CSAT: 4.04\n- Escalations: 186\n- Total errors: 700"}]}]}]}}
